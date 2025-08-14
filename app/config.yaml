@@ -1,0 +1,24 @@
+targets:
+  - path: "./sandbox_docs"
+    patterns: ["*.pdf", "*.docx", "*.txt"]
+    count: 5
+tokens:
+  prefix: "ACCT-"
+  length: 10
+monitor:
+  recursive: true
+  ignore_hidden: true
+  debounce_ms: 250
+alerts:
+  log_file: "./tripwire.log"
+  webhook_url: ""   # isi kalau mau kirim ke Slack/Discord
+  telegram_bot_token: "" # opsional
+  telegram_chat_id: ""   # opsional
+  include_process_snapshot: true
+rules:
+  ignore_process_names:
+    - "SearchIndexer"
+    - "Windows Defender"
+    - "mdworker"
+    - "spotlightd"
+    - "clamscan"
